@@ -35,7 +35,7 @@ async def get_product_info(session, semaphore, product_id, logger):
                             'name': data['name'],
                             'url_key': data['url_key'],
                             'price': data['price'],
-                            'description': clean_description(data['description']),
+                            'description': clean_description(data.get('description', '')),
                             'images': image_urls
                         }
 
